@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCEA Study Hub — Free NCEA Exam Help</title>
+<style>
+:root{--navy:#14324f;--teal:#0e7c7b;--teal-d:#0a5f5e;--amber:#f5a623;--bg:#f4f8f9;--text:#2b3a42;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;}
+body{color:var(--text);line-height:1.6;background:#fff;}
+nav{position:sticky;top:0;z-index:10;background:var(--navy);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:12px 24px;}
+nav .logo{color:#fff;font-weight:700;font-size:1.15rem;margin-right:auto;cursor:pointer;}
+nav a{color:#cfe3ef;text-decoration:none;padding:7px 14px;border-radius:6px;font-size:.95rem;}
+nav a:hover,nav a.active{background:var(--teal);color:#fff;}
+.hero{background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;text-align:center;padding:64px 20px;}
+.hero h1{font-size:2.3rem;margin-bottom:10px;}
+.hero p{max-width:720px;margin:0 auto;opacity:.95;}
+.pills{display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap;}
+.pill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);padding:7px 22px;border-radius:30px;font-weight:600;cursor:pointer;}
+.pill:hover{background:var(--amber);color:var(--navy);}
+main{max-width:1000px;margin:0 auto;padding:48px 20px;}
+h2{color:var(--navy);font-size:1.7rem;margin-bottom:6px;}
+.underline{width:60px;height:4px;background:var(--amber);border-radius:2px;margin-bottom:28px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;}
+.card{background:var(--bg);border-radius:12px;padding:22px;border-top:4px solid var(--amber);transition:.2s;}
+.card:hover{transform:translateY(-4px);box-shadow:0 6px 18px rgba(0,0,0,.08);}
+.card h3{color:var(--teal-d);margin-bottom:8px;}
+.goal{background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;text-align:center;padding:44px 24px;border-radius:14px;}
+.goal h2{color:#fff;}
+.subject-btn{display:flex;justify-content:space-between;align-items:center;width:100%;background:#fff;border:1.5px solid #d7e5ea;border-radius:10px;padding:14px 18px;margin-bottom:10px;cursor:pointer;font-size:1rem;text-align:left;}
+.subject-btn:hover{border-color:var(--teal);background:var(--bg);}
+.subject-btn .lvl{background:var(--teal);color:#fff;font-size:.78rem;padding:3px 10px;border-radius:20px;}
+.topic{background:var(--bg);border-left:4px solid var(--teal);border-radius:0 8px 8px 0;padding:10px 14px;margin:8px 0;}
+.tip{background:#fff8e8;border-left:4px solid var(--amber);border-radius:0 8px 8px 0;padding:10px 14px;margin:8px 0;}
+.plan li{margin:8px 0 8px 22px;}
+table{width:100%;border-collapse:collapse;margin-top:10px;}
+th{background:var(--navy);color:#fff;padding:11px;text-align:left;}
+td{padding:11px;border-bottom:1px solid #e2eaee;}
+tr:nth-child(even){background:var(--bg);}
+input,textarea{width:100%;padding:11px;margin:6px 0 14px;border:1.5px solid #cdd9de;border-radius:8px;font-size:.95rem;}
+label{font-weight:600;font-size:.92rem;}
+.form-btn{background:var(--teal);color:#fff;border:none;padding:12px 28px;border-radius:8px;font-size:1rem;cursor:pointer;}
+.form-btn:hover{background:var(--teal-d);}
+.faq-item{border:1.5px solid #d7e5ea;border-radius:10px;margin-bottom:12px;overflow:hidden;}
+.faq-q{background:var(--bg);padding:13px 16px;font-weight:600;cursor:pointer;}
+.faq-a{padding:13px 16px;border-top:1px solid #e2eaee;display:none;}
+.faq-item.open .faq-a{display:block;}
+.note{background:#fff3cd;border:1.5px solid #ffe08a;border-radius:8px;padding:12px 14px;margin-top:16px;font-size:.92rem;}
+footer{text-align:center;padding:26px;color:#8aa0ab;font-size:.9rem;background:var(--bg);}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo" onclick="go('home')">📚 NCEA Study Hub</span>
+  <a href="#home" data-r="home">Home</a>
+  <a href="#subjects" data-r="subjects">Subjects</a>
+  <a href="#timetable" data-r="timetable">Exam Timetable</a>
+  <a href="#faq" data-r="faq">FAQ</a>
+  <a href="#contact" data-r="contact">Contact</a>
+</nav>
+
+<main id="app"></main>
+
+<footer>Made for Kiwi students • NCEA Study Hub • Free forever 💚</footer>
+
+<script>
+const D = {"name": "NCEA Study Hub", "tagline": "Helping Kiwi students succeed in NCEA \u2014 free guides, tips and study plans for every subject.", "levels": {"1": ["Maths", "English", "Science", "History", "Geography", "Economics", "Accounting", "Physical Education", "Design", "Painting", "Textile Technology", "Classics", "Music"], "2": ["Maths", "English", "Physics", "Chemistry", "Biology", "History", "Geography", "Economics", "Accounting", "Physical Education", "Design", "Painting", "Textile Technology", "Classics", "Music"], "3": ["Maths (Calculus)", "Maths (Statistics)", "English", "Physics", "Chemistry", "Biology", "History", "Geography", "Economics", "Accounting", "Physical Education", "Design", "Painting", "Textile Technology", "Classics", "Music"]}, "subjects": [{"id": "l1-maths", "level": 1, "name": "Maths", "topics": ["Number skills", "Algebra", "Geometry & Measurement", "Statistics", "Probability", "Graphs & Equations"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l1-english", "level": 1, "name": "English", "topics": ["Essay writing", "Text analysis", "Unfamiliar texts", "Creative writing", "Speeches / Oral text", "Visual text study"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l1-science", "level": 1, "name": "Science", "topics": ["Mechanics", "Acids & bases", "Genetics", "Electricity", "Earth & space", "Investigation skills"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l1-history", "level": 1, "name": "History", "topics": ["Source analysis", "Essay writing", "Causes & consequences", "Perspectives", "Historical debates", "Research"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l1-geography", "level": 1, "name": "Geography", "topics": ["Natural processes (e.g. volcanoes, rivers)", "Population studies", "Urban environments", "Global studies", "Fieldwork research", "Map & graph skills"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l1-economics", "level": 1, "name": "Economics", "topics": ["Supply & demand", "Market equilibrium", "Macroeconomic concepts", "Policy analysis", "Elasticity", "Graph skills"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l1-accounting", "level": 1, "name": "Accounting", "topics": ["Accounting concepts", "Financial statements", "Cash budgeting", "Journal entries & ledgers", "Depreciation", "Analysis & interpretation"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l1-physical-education", "level": 1, "name": "Physical Education", "topics": ["Anatomy & physiology", "Biomechanics", "Motor learning", "Training programmes", "Leadership", "Performance analysis"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l1-design", "level": 1, "name": "Design", "topics": ["Design briefs", "Idea development", "Rendering & visual communication", "Modelling", "Presentation boards", "Design evaluation"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l1-painting", "level": 1, "name": "Painting", "topics": ["Artist model study", "Ideas development", "Technical skills (painting)", "Series development", "Folio production", "Analysis of own work"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l1-textile-technology", "level": 1, "name": "Textile Technology", "topics": ["Design briefs", "Pattern development", "Construction techniques", "Textile testing", "Sustainability", "Folio work"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l1-classics", "level": 1, "name": "Classics", "topics": ["Greek mythology", "Roman society", "Art & architecture", "Epic literature", "Source analysis", "Influence on the modern world"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l1-music", "level": 1, "name": "Music", "topics": ["Performance", "Composition", "Music theory", "Aural skills", "Music works study", "Score reading"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l2-maths", "level": 2, "name": "Maths", "topics": ["Number skills", "Algebra", "Geometry & Measurement", "Statistics", "Probability", "Graphs & Equations"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l2-english", "level": 2, "name": "English", "topics": ["Essay writing", "Text analysis", "Unfamiliar texts", "Creative writing", "Speeches / Oral text", "Visual text study"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l2-physics", "level": 2, "name": "Physics", "topics": ["Mechanics", "Waves", "Electricity & magnetism", "Atomic & nuclear physics", "Practical investigation", "Mathematical physics"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l2-chemistry", "level": 2, "name": "Chemistry", "topics": ["Atomic structure & bonding", "Quantitative chemistry", "Organic chemistry", "Acids & bases", "Redox", "Practical skills"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l2-biology", "level": 2, "name": "Biology", "topics": ["Cells & cell processes", "Genetics & evolution", "Ecology", "Human physiology", "Microbiology", "Practical investigation"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l2-history", "level": 2, "name": "History", "topics": ["Source analysis", "Essay writing", "Causes & consequences", "Perspectives", "Historical debates", "Research"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l2-geography", "level": 2, "name": "Geography", "topics": ["Natural processes (e.g. volcanoes, rivers)", "Population studies", "Urban environments", "Global studies", "Fieldwork research", "Map & graph skills"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l2-economics", "level": 2, "name": "Economics", "topics": ["Supply & demand", "Market equilibrium", "Macroeconomic concepts", "Policy analysis", "Elasticity", "Graph skills"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l2-accounting", "level": 2, "name": "Accounting", "topics": ["Accounting concepts", "Financial statements", "Cash budgeting", "Journal entries & ledgers", "Depreciation", "Analysis & interpretation"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l2-physical-education", "level": 2, "name": "Physical Education", "topics": ["Anatomy & physiology", "Biomechanics", "Motor learning", "Training programmes", "Leadership", "Performance analysis"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l2-design", "level": 2, "name": "Design", "topics": ["Design briefs", "Idea development", "Rendering & visual communication", "Modelling", "Presentation boards", "Design evaluation"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l2-painting", "level": 2, "name": "Painting", "topics": ["Artist model study", "Ideas development", "Technical skills (painting)", "Series development", "Folio production", "Analysis of own work"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l2-textile-technology", "level": 2, "name": "Textile Technology", "topics": ["Design briefs", "Pattern development", "Construction techniques", "Textile testing", "Sustainability", "Folio work"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l2-classics", "level": 2, "name": "Classics", "topics": ["Greek mythology", "Roman society", "Art & architecture", "Epic literature", "Source analysis", "Influence on the modern world"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l2-music", "level": 2, "name": "Music", "topics": ["Performance", "Composition", "Music theory", "Aural skills", "Music works study", "Score reading"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l3-maths-calculus", "level": 3, "name": "Maths (Calculus)", "topics": ["Differentiation", "Integration", "Trigonometry", "Conic sections", "Complex numbers", "Systems of equations"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l3-maths-statistics", "level": 3, "name": "Maths (Statistics)", "topics": ["Statistical inference", "Probability distributions", "Time series", "Bivariate data", "Simulations", "Reports"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l3-english", "level": 3, "name": "English", "topics": ["Essay writing", "Text analysis", "Unfamiliar texts", "Creative writing", "Speeches / Oral text", "Visual text study"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l3-physics", "level": 3, "name": "Physics", "topics": ["Mechanics", "Waves", "Electricity & magnetism", "Atomic & nuclear physics", "Practical investigation", "Mathematical physics"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l3-chemistry", "level": 3, "name": "Chemistry", "topics": ["Atomic structure & bonding", "Quantitative chemistry", "Organic chemistry", "Acids & bases", "Redox", "Practical skills"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l3-biology", "level": 3, "name": "Biology", "topics": ["Cells & cell processes", "Genetics & evolution", "Ecology", "Human physiology", "Microbiology", "Practical investigation"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l3-history", "level": 3, "name": "History", "topics": ["Source analysis", "Essay writing", "Causes & consequences", "Perspectives", "Historical debates", "Research"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l3-geography", "level": 3, "name": "Geography", "topics": ["Natural processes (e.g. volcanoes, rivers)", "Population studies", "Urban environments", "Global studies", "Fieldwork research", "Map & graph skills"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l3-economics", "level": 3, "name": "Economics", "topics": ["Supply & demand", "Market equilibrium", "Macroeconomic concepts", "Policy analysis", "Elasticity", "Graph skills"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l3-accounting", "level": 3, "name": "Accounting", "topics": ["Accounting concepts", "Financial statements", "Cash budgeting", "Journal entries & ledgers", "Depreciation", "Analysis & interpretation"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l3-physical-education", "level": 3, "name": "Physical Education", "topics": ["Anatomy & physiology", "Biomechanics", "Motor learning", "Training programmes", "Leadership", "Performance analysis"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l3-design", "level": 3, "name": "Design", "topics": ["Design briefs", "Idea development", "Rendering & visual communication", "Modelling", "Presentation boards", "Design evaluation"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l3-painting", "level": 3, "name": "Painting", "topics": ["Artist model study", "Ideas development", "Technical skills (painting)", "Series development", "Folio production", "Analysis of own work"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l3-textile-technology", "level": 3, "name": "Textile Technology", "topics": ["Design briefs", "Pattern development", "Construction techniques", "Textile testing", "Sustainability", "Folio work"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l3-classics", "level": 3, "name": "Classics", "topics": ["Greek mythology", "Roman society", "Art & architecture", "Epic literature", "Source analysis", "Influence on the modern world"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}, {"id": "l3-music", "level": 3, "name": "Music", "topics": ["Performance", "Composition", "Music theory", "Aural skills", "Music works study", "Score reading"], "plan": ["12+ weeks out: list all your standards & credits, make a topic checklist.", "8 weeks out: work through one topic per week, doing past-paper questions as you go.", "4 weeks out: complete 2 full past papers per subject under timed conditions.", "2 weeks out: focus only on weak areas; rewrite condensed notes (1 page per topic).", "Exam week: light revision only \u2014 flashcards, formulas, sleep well. \ud83d\udecc"]}], "tips": ["Answer the **exact question** asked \u2014 not the one you wish was asked.", "Use the space given as a guide: more lines = more detailed answer needed.", "For Merit/Excellence, explain **why**, not just **what**.", "Learn the command words: *describe*, *explain*, *discuss*, *evaluate*.", "Plan essays for 5 minutes before writing \u2014 thesis first.", "In calculations: write the formula, substitute, then solve with units."], "faq": [["When are the NCEA exams?", "External exams usually run from early November to early December each year. Always check the official NZQA timetable for your exact dates."], ["What do Achievement, Merit and Excellence mean?", "They are the three grades above Not Achieved. Excellence is the highest \u2014 roughly the top portion of candidates per standard."], ["How many credits do I need to pass NCEA?", "For each Level you need 80 credits, including specific literacy and numeracy requirements (NCEA co-requisites). Check NZQA's website for the current rules."], ["Can I use past exam papers to study?", "Yes! NZQA publishes past papers and assessment schedules (with marker comments) \u2014 the single best exam preparation resource."], ["What if I miss an exam?", "Contact your school's exams officer immediately. Derived grades (based on your school results) may be available in special circumstances."], ["Is this website free?", "Yes \u2014 all guides, tips and plans on NCEA Study Hub are completely free."]], "timetable": [["Monday 9 Nov", "Morning: English \u2022 Afternoon: Maths"], ["Tuesday 10 Nov", "Morning: Chemistry \u2022 Afternoon: Geography"], ["Wednesday 11 Nov", "Morning: Physics \u2022 Afternoon: Economics"], ["Thursday 12 Nov", "Morning: Biology \u2022 Afternoon: Accounting"], ["Friday 13 Nov", "Morning: History \u2022 Afternoon: Music"], ["Monday 16 Nov", "Morning: Maths (Calculus) \u2022 Afternoon: Classics"], ["Tuesday 17 Nov", "Morning: English (Level 2) \u2022 Afternoon: PE"], ["Wednesday 18 Nov", "Morning: Science \u2022 Afternoon: Textile Technology"], ["Thursday 19 Nov", "Morning: Statistics \u2022 Afternoon: Design"], ["Friday 20 Nov", "Morning: Painting folio check \u2022 Afternoon: Drama / Dance"]]};
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const linkify = s => s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>");
+
+function go(view){ location.hash = view; }
+
+function home(){
+ return `
+ <div class="hero">
+   <h1>${D.name}</h1>
+   <p>${D.tagline}</p>
+   <div class="pills">
+     <span class="pill" onclick="go('subjects')">Level 1 →</span>
+     <span class="pill" onclick="go('subjects')">Level 2 →</span>
+     <span class="pill" onclick="go('subjects')">Level 3 →</span>
+   </div>
+ </div>
+ <main>
+   <h2>What We Offer</h2><div class="underline"></div>
+   <div class="grid">
+     <div class="card"><h3>📝 Subject Guides</h3><p>Clear notes and topic lists for every NCEA subject, Levels 1–3.</p></div>
+     <div class="card"><h3>🎯 Exam Tips</h3><p>How to hit Achievement, Merit and Excellence every time.</p></div>
+     <div class="card"><h3>📄 Past Paper Practice</h3><p>Practice with real NCEA papers — worked, step-by-step.</p></div>
+     <div class="card"><h3>✅ Study Plans</h3><p>Simple week-by-week revision plans for each subject.</p></div>
+   </div>
+   <br><br>
+   <div class="goal">
+     <h2>🌟 Our Goal</h2>
+     <p>Every student deserves the chance to do their best — no matter which school they go to. All our resources are free, and written in plain Kiwi English.</p>
+   </div>
+ </main>`;
+}
+
+function subjects(levelFilter){
+ let list = D.subjects;
+ if(levelFilter) list = list.filter(s => s.level == levelFilter);
+ return `
+ <main>
+  <h2>Subjects</h2><div class="underline"></div>
+  <p style="margin-bottom:18px">Pick a subject below to see topics, exam tips and a study plan.</p>
+  <div class="pills" style="justify-content:flex-start;margin:0 0 22px">
+    <span class="pill" style="background:var(--teal);color:#fff;border-color:var(--teal)" onclick="go('subjects')">All</span>
+    <span class="pill" style="background:#eef6f7;color:var(--navy);border:1.5px solid #cdd9de" onclick="go('subjects-l1')">Level 1</span>
+    <span class="pill" style="background:#eef6f7;color:var(--navy);border:1.5px solid #cdd9de" onclick="go('subjects-l2')">Level 2</span>
+    <span class="pill" style="background:#eef6f7;color:var(--navy);border:1.5px solid #cdd9de" onclick="go('subjects-l3')">Level 3</span>
+  </div>
+  ${list.map(s => `
+    <button class="subject-btn" onclick="go('subject/${s.id}')">
+      <span>${esc(s.name)}</span><span class="lvl">Level ${s.level}</span>
+    </button>`).join("")}
+ </main>`;
+}
+
+function subject(id){
+ const s = D.subjects.find(x => x.id === id);
+ if(!s) return `<main><p>Subject not found. <a href="#subjects">← Back to subjects</a></p></main>`;
+ return `
+ <main>
+   <a href="#subjects">← All subjects</a>
+   <h2 style="margin-top:14px">${esc(s.name)} — Level ${s.level}</h2><div class="underline"></div>
+
+   <h3 style="color:var(--teal-d)">📖 Key Topics</h3>
+   ${s.topics.map(t => `<div class="topic">${esc(t)}</div>`).join("")}
+
+   <h3 style="color:var(--teal-d);margin-top:26px">🎯 Exam Tips for ${esc(s.name)}</h3>
+   ${D.tips.map(t => `<div class="tip">${linkify(esc(t))}</div>`).join("")}
+
+   <h3 style="color:var(--teal-d);margin-top:26px">✅ Study Plan (12 weeks to exam)</h3>
+   <ul class="plan">${s.plan.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+
+   <p style="margin-top:26px;font-size:.95rem;color:#6b7f8a">💡 Next: download the official past papers for this subject from the <a href="https://www.nzqa.govt.nz" target="_blank">NZQA website</a> and practise under timed conditions.</p>
+ </main>`;
+}
+
+function timetable(){
+ return `
+ <main>
+  <h2>📅 Exam Timetable</h2><div class="underline"></div>
+  <p>Here is a typical exam-period layout. Always confirm your exact dates on the official NZQA timetable.</p>
+  <table>
+    <tr><th>Date</th><th>Exams</th></tr>
+    ${D.timetable.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join("")}
+  </table>
+  <div class="note">⚠️ This is a <b>sample timetable</b>. The official NCEA external exam timetable is published by NZQA each year (exams run Nov–Dec).</div>
+  <p style="margin-top:14px">🔗 Check official dates: <a href="https://www.nzqa.govt.nz/ncea/assessment/ntt/" target="_blank">NZQA exam timetable</a></p>
+ </main>`;
+}
+
+function faq(){
+ return `
+ <main>
+  <h2>❓ Frequently Asked Questions</h2><div class="underline"></div>
+  ${D.faq.map((f,i) => `
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">${esc(f[0])}</div>
+      <div class="faq-a">${esc(f[1])}</div>
+    </div>`).join("")}
+ </main>`;
+}
+
+function contact(){
+ return `
+ <main style="max-width:640px">
+  <h2>📬 Contact Us</h2><div class="underline"></div>
+  <p>Questions, feedback, or want to help write a subject guide? Send us a message!</p>
+  <form onsubmit="event.preventDefault();alert('Thanks! Your message has been received. 🎉');this.reset();">
+    <label>Your name</label>
+    <input type="text" required placeholder="e.g. Alex Smith">
+    <label>Email</label>
+    <input type="email" required placeholder="you@example.com">
+    <label>Subject</label>
+    <input type="text" placeholder="e.g. Question about Level 2 Physics">
+    <label>Message</label>
+    <textarea rows="6" required placeholder="How can we help?"></textarea>
+    <button class="form-btn" type="submit">Send message ✉️</button>
+  </form>
+  <p style="margin-top:20px;font-size:.95rem;color:#6b7f8a">📧 Email: <b>help@nceastudyhub.nz</b> (replace with your real email)</p>
+ </main>`;
+}
+
+function router(){
+ const h = location.hash.slice(1) || "home";
+ document.querySelectorAll("nav a").forEach(a => a.classList.toggle("active", h.startsWith(a.dataset.r)));
+ let view = home();
+ if(h === "home") view = home();
+ else if(h === "subjects") view = subjects();
+ else if(h === "subjects-l1") view = subjects(1);
+ else if(h === "subjects-l2") view = subjects(2);
+ else if(h === "subjects-l3") view = subjects(3);
+ else if(h.startsWith("subject/")) view = subject(h.split("/")[1]);
+ else if(h === "timetable") view = timetable();
+ else if(h === "faq") view = faq();
+ else if(h === "contact") view = contact();
+ document.getElementById("app").innerHTML = view;
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", router);
+router();
+</script>
+</body>
+</html>
