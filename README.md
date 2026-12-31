@@ -1,6 +1,6 @@
 # NCEA Study Hub
 
-Free NCEA guides, revision plans and practice activities for Kiwi students. The official site is the root `index.html`. It includes all styles, data and JavaScript. No build, account, API key or package installation is required.
+Free NCEA guides, revision plans and practice activities for Kiwi students. The official site is the root `index.html`. Keep catalogue.js and library.js beside it. No build, account, API key or package installation is required.
 
 ## Local development
 
@@ -25,3 +25,12 @@ Open http://127.0.0.1:8311/ and stop the server with Ctrl+C when finished. Keep 
 The pre-consolidation revision is `d86ae12`. Inspect an original without changing the checkout using `git show d86ae12:index.html` or `git show d86ae12:ncea-study-hub/index.html`. An independent Git bundle was also saved outside the site. Verify with `git bundle verify /path/to/pre-001-1.bundle`.
 
 See [changes](CHANGELOG.md) and [roadmap](ROADMAP.md).
+
+## Past Papers and Practice Zone
+
+- `#papers/91927/2025` selects an exam year. `#practice/91171/quiz` opens a foundation quiz. Use `exam` or `notes` for the other practice types. `#practice/archive` retains the ten original sets.
+- The external assessment catalogue is a snapshot checked 30 December 2026. It covers selected subjects for 2023–26 plus 2027 specifications. It does not cover all NZQA standards or internal assessments. The initial year is 2025 for broad paper and schedule coverage.
+- In catalogue.js each record has an ID, level, subject, listed version, topic, expiry flag, standard sheet and year groups. Each document is [label, exact NZQA path, optional confirmed-redaction flag]. Resolve paths only against https://www.nzqa.govt.nz. Never infer paths or save exam files in the repository.
+- To refresh, follow the NZQA listing on each standard. Verify its subject, level, status and version against the current standard sheet. Copy public links under the year NZQA gives them. Preserve older entries only while still public. Confirm redaction visually. A missing flag means unknown. A missing listing means unavailable in this snapshot. The listed version does not establish which version applied to a past exam.
+- library.js renders both views. Its warmups refer to one-based positions in each original bank, questions 1–5 then 6–9. Review references before reordering any original question. See [question audit](QUESTION-AUDIT.md).
+- Test English AS91927 in 2024 and 2025, expired AS91027, Music at each level, Physics AS91171, and a Level 3 Statistics empty state. Check the mobile menu, back navigation and old practice links.
