@@ -1,18 +1,14 @@
 # Development roadmap
 
-Phase 001.1 awaits owner acceptance. Later phases are proposals.
+## Phases 001.2–002.2 · Owner review
 
-## 001.2 · Content and link review
+The external resource catalogue, year navigation, level-specific practice structure and original-bank audit are ready for review. The acceptance gate covers catalogue scope, legacy access, mobile navigation and provisional foundation mappings.
 
-- Check every resource destination, including NZQA past papers and timetable links. Record the reviewer, date and replacement for each broken link.
-- Review the 44 guides, FAQ and 90 answers against current standards with subject teachers. Flag unverified material and keep sample dates clearly labelled.
-- Agree on a contact address and privacy requirements before enabling delivery. Keep the demo explicit until then.
+## After acceptance · Proposed work
 
-Complete when all links and content have review records, outstanding concerns are visible and the owner has reviewed the contact plan.
+1. Have subject teachers review the [question audit](QUESTION-AUDIT.md), starting with the History key conflict and ambiguous wording. Record decisions before promoting questions into level-specific practice.
+2. Verify topic-level notes, individual exam-year versions and additional redaction notices. Recheck public links each assessment cycle. Expand specialist coverage only against official listings.
+3. Review original guides and FAQ against current subject offerings, replace sample dates only with verified dates, and agree on contact delivery and privacy requirements.
+4. Test Safari, Firefox, physical devices and screen-reader navigation. Retain URL and responsive checks for each release.
 
-## 001.3 · Accessibility and regression testing
-
-- Test keyboard access, focus after navigation, feedback announcements, contrast and small screens. Include Safari and Firefox.
-- Automate checks for old URLs, unique IDs, valid answer indices, filters and quiz feedback. Test under a project subdirectory before release.
-
-Complete when the core study journey works by keyboard and compatibility checks pass across supported browsers.
+Large-scale question writing, specialist teaching content and publication require further approval.

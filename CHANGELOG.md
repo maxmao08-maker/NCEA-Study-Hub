@@ -1,5 +1,23 @@
 # Changelog
 
+## Phase 002.2.2 · Legacy question retirement and subject icons
+
+- Retired all 90 legacy questions, their assignments and archive views. The original bank remains in Git at 91b0df4. Old quiz and archive bookmarks redirect to Practice.
+- Kept the level, subject and standard selectors, exam resources and empty quiz states. General notes and internal tips are available under Topic notes.
+- Applied distinct subject icons to the Subjects and For Schools lists.
+
+## Phase 002.2.1 · Original Question Archive
+
+- Added a Level 1–3 selector above the archive subject cards. Level 1 opens by default.
+- Filtered by historical set labels. Mixed sets retain their ranges and unclassified sets remain visible with an explicit label. No individual question assignments changed.
+
+## Phases 001.2–002.2 · Local review · 30 December 2026
+
+- Added Past Papers with level, subject, standard, version and year navigation. Indexed 2,290 public document links, 123 non-expired external standards and one expired reference. Marked nine confirmed redacted booklets.
+- Separated Practice by level, standard, topic and activity. Linked 15 existing prerequisite questions to four Level 2 standards. Retained all original banks and paused scoring on one inconsistent History item.
+- Connected guide pages to related subjects and kept original hash URLs. Moved the responsive switch to 75em to accommodate the ninth navigation link.
+- Added explicit empty states for unavailable files, unmapped questions and pending notes. No new questions or hosted examination documents.
+
 ## Phase 001.1.1 · Responsive navigation
 
 - Keep desktop links inline above 68em. At narrower widths show a collapsed hamburger menu with the same eight destinations.
